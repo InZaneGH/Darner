@@ -1,0 +1,19 @@
+name: Build Darner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Compilar
+        run: cargo build --release --locked -p darner
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: darner
+          path: target/release/darner.exe
+          if-no-files-found: error
